@@ -5,19 +5,26 @@ class SubDHomeUI extends StatelessWidget {
   const SubDHomeUI({super.key});
 
   Future<void> callNumber(String number) async {
-    final Uri uri = Uri(scheme: 'tel', path: number);
+    final Uri uri = Uri.parse("tel:$number");
     await launchUrl(uri);
   }
 
-  Widget card(IconData icon,String name,String number){
+  Widget card(IconData icon, String name, String number) {
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal:14,vertical:8),
 
       child: Card(
         elevation:8,
+
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
+
+          // กรอบ Card สีเหลือง
+          side: BorderSide(
+            color: Colors.yellow.shade700,
+            width: 1.5,
+          ),
         ),
 
         child: Padding(
@@ -26,47 +33,74 @@ class SubDHomeUI extends StatelessWidget {
           child: Row(
             children: [
 
+              /// Icon
               Container(
                 width:60,
                 height:60,
+
                 decoration: BoxDecoration(
                   color: Colors.yellow.shade100,
-                  borderRadius: BorderRadius.circular(15),
+                  shape: BoxShape.circle,
+
+                  // กรอบ Icon
+                  border: Border.all(
+                    color: Colors.yellow.shade700,
+                    width: 1.5,
+                  ),
                 ),
-                child: Icon(icon,size:34,color:Colors.yellow[900]),
+
+                child: Icon(
+                  icon,
+                  size:34,
+                  color: Colors.yellow[900],
+                ),
               ),
 
               const SizedBox(width:16),
 
+              /// ข้อมูล
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
 
-                    Text(name,
-                        style: const TextStyle(
-                          fontSize:20,
-                          fontWeight:FontWeight.bold,
-                        )),
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize:18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
 
-                    Text(number,
-                        style: const TextStyle(
-                          fontSize:17,
-                          color: Colors.grey,
-                        )),
+                    const SizedBox(height:6),
+
+                    Text(
+                      number,
+                      style: const TextStyle(
+                        fontSize:16,
+                        color: Colors.grey,
+                      ),
+                    ),
 
                   ],
                 ),
               ),
 
+              /// ปุ่มโทร
               ElevatedButton.icon(
                 onPressed: (){
                   callNumber(number);
                 },
-                icon: const Icon(Icons.call),
+
+                icon: const Icon(Icons.call,size:18),
                 label: const Text("โทร"),
+
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.yellow[300],
+                  backgroundColor: Colors.yellow[400],
+
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                 ),
               )
 

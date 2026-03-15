@@ -1,9 +1,5 @@
-
-// ignore_for_file: unused_import
-
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class SubAHomeUI extends StatelessWidget {
   const SubAHomeUI({super.key});
@@ -13,94 +9,140 @@ class SubAHomeUI extends StatelessWidget {
     await launchUrl(uri);
   }
 
-  Widget card(IconData icon,String name,String number){
-
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal:14,vertical:8),
-
-      child: Card(
-        elevation:8,
-
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
-
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-
-          child: Row(
-            children: [
-
-              Container(
-                width:60,
-                height:60,
-                decoration: BoxDecoration(
-                  color: Colors.green[50],
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Icon(icon,size:34,color:Colors.green[200]),
-              ),
-
-              const SizedBox(width:16),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    Text(name,
-                      style: const TextStyle(
-                        fontSize:20,
-                        fontWeight:FontWeight.bold,
-                      ),
-                    ),
-
-                    Text(number,
-                      style: const TextStyle(
-                        fontSize:17,
-                        color: Colors.grey,
-                      ),
-                    ),
-
-                  ],
-                ),
-              ),
-
-              ElevatedButton.icon(
-                onPressed: (){
-                  callNumber(number);
-                },
-                icon: const Icon(Icons.call),
-                label: const Text("โทร"),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                ),
-              )
-
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
 
-    return ListView(
-      children: [
+    List data = [
+      {"img":"s1.jpg","name":"กรมทางหลวงชนบท","num":"1146"},
+      {"img":"s2.jpg","name":"ตำรวจท่องเที่ยว","num":"1155"},
+      {"img":"s3.jpg","name":"ตำรวจทางหลวง","num":"1193"},
+      {"img":"s4.jpg","name":"ข้อมูลจราจร","num":"1197"},
+      {"img":"s5.jpg","name":"ขสมก.","num":"1348"},
+      {"img":"s6.jpg","name":"บขส.","num":"1490"},
+      {"img":"s7.jpg","name":"เส้นทางบนทางด่วน","num":"1543"},
+      {"img":"s8.jpg","name":"กรมทางหลวง","num":"1586"},
+      {"img":"s9.jpg","name":"การรถไฟแห่งประเทศไทย","num":"1690"},
+    ];
 
-        card(Icons.map,"กรมทางหลวงชนบท","1146"),
-        card(Icons.travel_explore,"ตำรวจท่องเที่ยว","1155"),
-        card(Icons.local_police,"ตำรวจทางหลวง","1193"),
-        card(Icons.traffic,"ข้อมูลจราจร","1197"),
-        card(Icons.directions_bus,"ขสมก.","1348"),
-        card(Icons.airport_shuttle,"บขส.","1490"),
-        card(Icons.alt_route,"เส้นทางบนทางด่วน","1543"),
-        card(Icons.route,"กรมทางหลวง","1586"),
-        card(Icons.train,"การรถไฟแห่งประเทศไทย","1690"),
+    return ListView.builder(
+      padding: const EdgeInsets.all(14),
+      itemCount: data.length,
 
-      ],
+      itemBuilder: (context,index){
+
+        return Container(
+          margin: const EdgeInsets.only(bottom:14),
+
+          child: Card(
+            elevation:6,
+
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+
+              /// กรอบสีเขียว
+              side: const BorderSide(
+                color: Colors.green,
+                width: 1.5,
+              ),
+            ),
+
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+
+              child: Row(
+                children: [
+
+                  /// รูปโลโก้
+                  Container(
+                    width:70,
+                    height:70,
+
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+
+                      /// กรอบโลโก้สีเขียว
+                      border: Border.all(
+                        color: Colors.green,
+                        width: 1.5,
+                      ),
+                    ),
+
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Image.asset(
+                        "assets/images/${data[index]["img"]}",
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width:16),
+
+                  /// ข้อมูล
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+
+                        Text(
+                          data[index]["name"],
+                          style: const TextStyle(
+                            fontSize:18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        const SizedBox(height:6),
+
+                        Text(
+                          data[index]["num"],
+                          style: const TextStyle(
+                            fontSize:17,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey,
+                          ),
+                        ),
+
+                      ],
+                    ),
+                  ),
+
+                  /// ปุ่มโทร
+                  ElevatedButton(
+                    onPressed: (){
+                      callNumber(data[index]["num"]);
+                    },
+
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                      elevation:3,
+
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+
+                      padding: const EdgeInsets.symmetric(
+                        horizontal:18,
+                        vertical:12,
+                      ),
+                    ),
+
+                    child: const Row(
+                      children: [
+                        Icon(Icons.call,size:18),
+                        SizedBox(width:6),
+                        Text("โทร"),
+                      ],
+                    ),
+                  )
+
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
